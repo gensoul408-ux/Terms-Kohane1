@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Política de Privacidad — Kohane</title>
+    <title>Política de Privacidad — Kohane & Aikomi</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -16,7 +16,6 @@
             background-size: cover;
         }
         .container {
-            /* Fondo oscuro translúcido con un borde elegante */
             background: rgba(20, 20, 30, 0.85);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.15);
@@ -25,13 +24,37 @@
             box-shadow: 0 8px 32px rgba(0,0,0,0.5);
             position: relative;
         }
-        .lang-switch {
-            position: absolute;
-            top: 20px;
-            right: 20px;
+        .top-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+            padding-bottom: 15px;
+        }
+        .bot-tabs {
+            display: flex;
+            gap: 10px;
+        }
+        .tab-btn {
+            background: rgba(50, 50, 65, 0.9);
+            color: #ddd;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: #ff75a0;
+            color: #fff;
+            border-color: #ff75a0;
         }
         .lang-switch select {
-            padding: 6px 12px;
+            padding: 8px 12px;
             border-radius: 6px;
             border: 1px solid rgba(255, 255, 255, 0.3);
             background: rgba(40, 40, 50, 0.9);
@@ -41,10 +64,8 @@
         }
         h1 {
             color: #ff99cc;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.15);
-            padding-bottom: 10px;
             margin-top: 0;
-            padding-right: 100px;
+            font-size: 1.8em;
         }
         h2 {
             color: #ffb3d1;
@@ -79,151 +100,284 @@
         a:hover {
             text-decoration: underline;
         }
+        .bot-section { display: none; }
+        .bot-section.active-bot { display: block; }
         .lang-en { display: none; }
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- Selector de Idioma -->
-        <div class="lang-switch">
-            <select id="languageSelect" onchange="changeLanguage()">
-                <option value="es">🇪🇸 Español</option>
-                <option value="en">🇬🇧 English</option>
-            </select>
+        <div class="top-controls">
+            <div class="bot-tabs">
+                <button class="tab-btn active" onclick="switchBot('kohane', this)">Kohane</button>
+                <button class="tab-btn" onclick="switchBot('aikomi', this)">Aikomi</button>
+            </div>
+            <div class="lang-switch">
+                <select id="languageSelect" onchange="changeLanguage()">
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="en">🇬🇧 English</option>
+                </select>
+            </div>
         </div>
 
-        <!-- CONTENIDO EN ESPAÑOL -->
-        <div id="content-es">
-            <h1>Política de Privacidad — Kohane</h1>
-            <p class="update-date">Última actualización: 25 de noviembre de 2026</p>
+        <!-- ==================== SECCIÓN KOHANE ==================== -->
+        <div id="bot-kohane" class="bot-section active-bot">
+            <div class="content-lang-es">
+                <h1>Política de Privacidad — Kohane</h1>
+                <p class="update-date">Última actualización: 25 de noviembre de 2026</p>
+                <p>Esta Política de Privacidad explica cómo Kohane recopila, utiliza y protege la información cuando utilizas nuestro bot de Discord. Al utilizar Kohane, aceptas las prácticas descritas en esta política.</p>
 
-            <p>Esta Política de Privacidad explica cómo Kohane recopila, utiliza y protege la información cuando utilizas nuestro bot de Discord. Al utilizar Kohane, aceptas las prácticas descritas en esta política.</p>
+                <h2>1. Información que recopilamos</h2>
+                <p>Kohane puede procesar determinada información necesaria para funcionar correctamente, incluyendo:</p>
+                <ul>
+                    <li>Identificadores de servidores de Discord.</li>
+                    <li>Identificadores de usuarios de Discord cuando interactúan con el bot.</li>
+                    <li>Comandos utilizados y opciones seleccionadas.</li>
+                    <li>Información relacionada con emojis y stickers que los usuarios buscan, copian o intentan añadir.</li>
+                    <li>Información técnica necesaria para mantener el funcionamiento y solucionar errores.</li>
+                </ul>
+                <p>Kohane no solicita contraseñas, direcciones personales ni información financiera.</p>
 
-            <h2>1. Información que recopilamos</h2>
-            <p>Kohane puede procesar determinada información necesaria para funcionar correctamente, incluyendo:</p>
-            <ul>
-                <li>Identificadores de servidores de Discord.</li>
-                <li>Identificadores de usuarios de Discord cuando interactúan con el bot.</li>
-                <li>Comandos utilizados y opciones seleccionadas.</li>
-                <li>Información relacionada con emojis y stickers que los usuarios buscan, copian o intentan añadir.</li>
-                <li>Información técnica necesaria para mantener el funcionamiento y solucionar errores.</li>
-            </ul>
-            <p>Kohane no solicita contraseñas, direcciones personales ni información financiera.</p>
+                <h2>2. Uso de la información</h2>
+                <p>La información procesada puede utilizarse para:</p>
+                <ul>
+                    <li>Proporcionar las funciones del bot.</li>
+                    <li>Realizar búsquedas de emojis y stickers.</li>
+                    <li>Permitir copiar y añadir contenido a servidores.</li>
+                    <li>Mantener y mejorar el funcionamiento de Kohane.</li>
+                    <li>Detectar y solucionar errores técnicos.</li>
+                    <li>Prevenir el uso indebido del bot.</li>
+                </ul>
 
-            <h2>2. Uso de la información</h2>
-            <p>La información procesada puede utilizarse para:</p>
-            <ul>
-                <li>Proporcionar las funciones del bot.</li>
-                <li>Realizar búsquedas de emojis y stickers.</li>
-                <li>Permitir copiar y añadir contenido a servidores.</li>
-                <li>Mantener y mejorar el funcionamiento de Kohane.</li>
-                <li>Detectar y solucionar errores técnicos.</li>
-                <li>Prevenir el uso indebido del bot.</li>
-            </ul>
+                <h2>3. Almacenamiento de datos</h2>
+                <p>Kohane únicamente almacenará la información necesaria para proporcionar sus funcionalidades y mantener su correcto funcionamiento.</p>
+                <p>Los datos almacenados, si corresponde, se conservarán únicamente durante el tiempo necesario para cumplir su finalidad. No recopilamos información personal innecesaria.</p>
 
-            <h2>3. Almacenamiento de datos</h2>
-            <p>Kohane únicamente almacenará la información necesaria para proporcionar sus funcionalidades y mantener su correcto funcionamiento.</p>
-            <p>Los datos almacenados, si corresponde, se conservarán únicamente durante el tiempo necesario para cumplir su finalidad. No recopilamos información personal innecesaria.</p>
+                <h2>4. Servicios de terceros</h2>
+                <p>Kohane puede utilizar servicios externos para obtener emojis, stickers y otros recursos utilizados por sus funcionalidades.</p>
+                <p>Estos servicios pueden tener sus propias políticas de privacidad y condiciones de uso. Kohane no controla las prácticas de privacidad de dichos servicios externos.</p>
 
-            <h2>4. Servicios de terceros</h2>
-            <p>Kohane puede utilizar servicios externos para obtener emojis, stickers y otros recursos utilizados por sus funcionalidades.</p>
-            <p>Estos servicios pueden tener sus propias políticas de privacidad y condiciones de uso. Kohane no controla las prácticas de privacidad de dichos servicios externos.</p>
+                <h2>5. Compartición de información</h2>
+                <p>No vendemos, alquilamos ni comercializamos información personal de nuestros usuarios.</p>
+                <p>La información podrá ser procesada por proveedores de servicios técnicos cuando sea necesario para mantener el funcionamiento del bot.</p>
 
-            <h2>5. Compartición de información</h2>
-            <p>No vendemos, alquilamos ni comercializamos información personal de nuestros usuarios.</p>
-            <p>La información podrá ser procesada por proveedores de servicios técnicos cuando sea necesario para mantener el funcionamiento del bot.</p>
+                <h2>6. Seguridad</h2>
+                <p>Tomamos medidas razonables para proteger la información procesada por Kohane contra accesos no autorizados, alteraciones o divulgaciones indebidas.</p>
+                <p>Sin embargo, ningún sistema informático puede garantizar una seguridad absoluta.</p>
 
-            <h2>6. Seguridad</h2>
-            <p>Tomamos medidas razonables para proteger la información procesada por Kohane contra accesos no autorizados, alteraciones o divulgaciones indebidas.</p>
-            <p>Sin embargo, ningún sistema informático puede garantizar una seguridad absoluta.</p>
+                <h2>7. Derechos de los usuarios</h2>
+                <p>Los usuarios pueden solicitar información sobre los datos asociados a su interacción con Kohane, así como solicitar su eliminación cuando corresponda.</p>
+                <p>Para realizar solicitudes relacionadas con privacidad o datos, puedes contactar con nuestro equipo a través del servidor oficial de soporte.</p>
 
-            <h2>7. Derechos de los usuarios</h2>
-            <p>Los usuarios pueden solicitar información sobre los datos asociados a su interacción con Kohane, así como solicitar su eliminación cuando corresponda.</p>
-            <p>Para realizar solicitudes relacionadas con privacidad o datos, puedes contactar con nuestro equipo a través del servidor oficial de soporte.</p>
+                <h2>8. Privacidad de menores</h2>
+                <p>Kohane no está diseñado para recopilar deliberadamente información personal de menores. Los usuarios deben cumplir con los requisitos de edad establecidos por Discord y la legislación aplicable.</p>
 
-            <h2>8. Privacidad de menores</h2>
-            <p>Kohane no está diseñado para recopilar deliberadamente información personal de menores. Los usuarios deben cumplir con los requisitos de edad establecidos por Discord y la legislación aplicable.</p>
+                <h2>9. Cambios en esta política</h2>
+                <p>Esta Política de Privacidad puede actualizarse ocasionalmente para reflejar cambios en las funcionalidades, servicios o prácticas de Kohane.</p>
+                <p>Las modificaciones se publicarán en esta misma página y la fecha de actualización será revisada cuando corresponda.</p>
 
-            <h2>9. Cambios en esta política</h2>
-            <p>Esta Política de Privacidad puede actualizarse ocasionalmente para reflejar cambios en las funcionalidades, servicios o prácticas de Kohane.</p>
-            <p>Las modificaciones se publicarán en esta misma página y la fecha de actualización será revisada cuando corresponda.</p>
+                <h2>10. Contacto</h2>
+                <p>Si tienes preguntas, inquietudes o solicitudes relacionadas con esta Política de Privacidad, puedes contactar con nuestro equipo a través de nuestro servidor oficial de soporte.</p>
+                <p>Servidor de soporte: <a href="https://discord.gg/DGhTmUF5vg" target="_blank">https://discord.gg/DGhTmUF5vg</a></p>
+            </div>
+                        <div class="content-lang-en lang-en">
+                <h1>Privacy Policy — Kohane</h1>
+                <p class="update-date">Last updated: November 25, 2026</p>
+                <p>This Privacy Policy explains how Kohane collects, uses, and protects information when you use our Discord bot. By using Kohane, you agree to the practices described in this policy.</p>
 
-            <h2>10. Contacto</h2>
-            <p>Si tienes preguntas, inquietudes o solicitudes relacionadas con esta Política de Privacidad, puedes contactar con nuestro equipo a través de nuestro servidor oficial de soporte.</p>
-            <p>Servidor de soporte: <a href="https://discord.gg/DGhTmUF5vg" target="_blank">https://discord.gg/DGhTmUF5vg</a></p>
+                <h2>1. Information We Collect</h2>
+                <p>Kohane may process certain information necessary to function properly, including:</p>
+                <ul>
+                    <li>Discord server identifiers.</li>
+                    <li>Discord user identifiers when interacting with the bot.</li>
+                    <li>Commands used and selected options.</li>
+                    <li>Information related to emojis and stickers that users search for, copy, or attempt to add.</li>
+                    <li>Technical information necessary to maintain operation and troubleshoot errors.</li>
+                </ul>
+                <p>Kohane does not request passwords, personal addresses, or financial information.</p>
+
+                <h2>2. Use of Information</h2>
+                <p>The processed information may be used to:</p>
+                <ul>
+                    <li>Provide the bot's features.</li>
+                    <li>Perform searches for emojis and stickers.</li>
+                    <li>Allow copying and adding content to servers.</li>
+                    <li>Maintain and improve Kohane's performance.</li>
+                    <li>Detect and troubleshoot technical errors.</li>
+                    <li>Prevent misuse of the bot.</li>
+                </ul>
+
+                <h2>3. Data Storage</h2>
+                <p>Kohane will only store the information necessary to provide its features and maintain proper operation.</p>
+                <p>Stored data, if applicable, will be kept only for as long as necessary to fulfill its purpose. We do not collect unnecessary personal information.</p>
+
+                <h2>4. Third-Party Services</h2>
+                <p>Kohane may use external services to obtain emojis, stickers, and other resources used by its features.</p>
+                <p>These services may have their own privacy policies and terms of use. Kohane does not control the privacy practices of such external services.</p>
+
+                <h2>5. Information Sharing</h2>
+                <p>We do not sell, rent, or trade personal information of our users.</p>
+                <p>Information may be processed by technical service providers when necessary to maintain the bot's operation.</p>
+
+                <h2>6. Security</h2>
+                <p>We take reasonable measures to protect information processed by Kohane against unauthorized access, alteration, or improper disclosure.</p>
+                <p>However, no computer system can guarantee absolute security.</p>
+
+                <h2>7. User Rights</h2>
+                <p>Users can request information about data associated with their interaction with Kohane, as well as request its deletion when applicable.</p>
+                <p>To make requests related to privacy or data, you can contact our team through the official support server.</p>
+
+                <h2>8. Children's Privacy</h2>
+                <p>Kohane is not designed to knowingly collect personal information from minors. Users must comply with the age requirements established by Discord and applicable legislation.</p>
+
+                <h2>9. Changes to This Policy</h2>
+                <p>This Privacy Policy may be updated occasionally to reflect changes in Kohane's features, services, or practices.</p>
+                <p>Modifications will be published on this same page, and the update date will be revised when applicable.</p>
+
+                <h2>10. Contact</h2>
+                <p>If you have questions, concerns, or requests regarding this Privacy Policy, you can contact our team through our official support server.</p>
+                <p>Support Server: <a href="https://discord.gg/DGhTmUF5vg" target="_blank">https://discord.gg/DGhTmUF5vg</a></p>
+            </div>
         </div>
 
-        <!-- CONTENIDO EN INGLÉS -->
-        <div id="content-en" class="lang-en">
-            <h1>Privacy Policy — Kohane</h1>
-            <p class="update-date">Last updated: November 25, 2026</p>
+        <!-- ==================== SECCIÓN AIKOMI ==================== -->
+        <div id="bot-aikomi" class="bot-section">
+            <div class="content-lang-es">
+                <h1>Política de Privacidad — Aikomi</h1>
+                <p class="update-date">Fecha de entrada en vigor: viernes, 4 de diciembre de 2026<br>Última actualización: viernes, 4 de diciembre de 2026</p>
+                <p>Esta Política de Privacidad explica qué información puede recopilar y utilizar Aikomi cuando interactúas con el bot o lo añades a un servidor de Discord.</p>
+                <p>Al utilizar Aikomi, aceptas las prácticas descritas en esta política. Si no estás de acuerdo, puedes dejar de utilizar el bot o retirarlo de tu servidor.</p>
 
-            <p>This Privacy Policy explains how Kohane collects, uses, and protects information when you use our Discord bot. By using Kohane, you agree to the practices described in this policy.</p>
+                <h2>1. Información que podemos recopilar</h2>
+                <p>Para ofrecer sus funciones, Aikomi puede procesar y almacenar:</p>
+                <ul>
+                    <li><strong>Identificadores de Discord:</strong> identificadores de usuarios y servidores necesarios para asociar datos con la cuenta o comunidad correspondiente.</li>
+                    <li><strong>Datos de actividad:</strong> mensajes válidos contabilizados para niveles, experiencia, estadísticas, misiones y logros.</li>
+                    <li><strong>Datos de economía:</strong> saldo de monedas virtuales, transacciones, artículos comprados e inventario.</li>
+                    <li><strong>Datos sociales:</strong> reputación y logros obtenidos dentro de cada servidor.</li>
+                    <li><strong>Configuración del servidor:</strong> ajustes realizados por administradores, como canales, mensajes y colores personalizados.</li>
+                </ul>
+                <p>Aikomi no necesita el contenido de los mensajes privados para ofrecer sus funciones habituales. No envíes información personal sensible mediante comandos o mensajes dirigidos al bot.</p>
 
-            <h2>1. Information We Collect</h2>
-            <p>Kohane may process certain information necessary to function properly, including:</p>
-            <ul>
-                <li>Discord server identifiers.</li>
-                <li>Discord user identifiers when interacting with the bot.</li>
-                <li>Commands used and selected options.</li>
-                <li>Information related to emojis and stickers that users search for, copy, or attempt to add.</li>
-                <li>Technical information necessary to maintain operation and troubleshoot errors.</li>
-            </ul>
-            <p>Kohane does not request passwords, personal addresses, or financial information.</p>
+                <h2>2. Cómo utilizamos la información</h2>
+                <p>La información se utiliza para:</p>
+                <ul>
+                    <li>Mantener los niveles, perfiles, estadísticas y rankings.</li>
+                    <li>Gestionar monedas virtuales, recompensas, compras e inventarios.</li>
+                    <li>Registrar reputación, misiones, logros e insignias.</li>
+                    <li>Guardar las preferencias y configuraciones de cada servidor.</li>
+                    <li>Mantener, proteger y mejorar el funcionamiento de Aikomi.</li>
+                </ul>
 
-            <h2>2. Use of Information</h2>
-            <p>The processed information may be used to:</p>
-            <ul>
-                <li>Provide the bot's features.</li>
-                <li>Perform searches for emojis and stickers.</li>
-                <li>Allow copying and adding content to servers.</li>
-                <li>Maintain and improve Kohane's performance.</li>
-                <li>Detect and troubleshoot technical errors.</li>
-                <li>Prevent misuse of the bot.</li>
-            </ul>
+                <h2>3. Almacenamiento y conservación</h2>
+                <p>Los datos se conservan únicamente mientras sean necesarios para ofrecer las funciones de Aikomi o hasta que el usuario o administrador del servidor solicite su eliminación.</p>
+                <p>Los datos de progreso y economía están asociados a un usuario y a un servidor específicos para mantener sistemas independientes en cada comunidad.</p>
 
-            <h2>3. Data Storage</h2>
-            <p>Kohane will only store the information necessary to provide its features and maintain proper operation.</p>
-            <p>Stored data, if applicable, will be kept only for as long as necessary to fulfill its purpose. We do not collect unnecessary personal information.</p>
+                <h2>4. Acceso y divulgación de datos</h2>
+                <p>Aikomi no publica datos privados de los usuarios de forma intencional. La información puede mostrarse dentro de Discord cuando sea necesaria para una función solicitada, por ejemplo, al consultar un perfil o un ranking.</p>
+                <p>Los datos también pueden ser procesados por los servicios técnicos de alojamiento necesarios para operar el bot de manera segura.</p>
 
-            <h2>4. Third-Party Services</h2>
-            <p>Kohane may use external services to obtain emojis, stickers, and other resources used by its features.</p>
-            <p>These services may have their own privacy policies and terms of use. Kohane does not control the privacy practices of such external services.</p>
+                <h2>5. Seguridad</h2>
+                <p>Se aplican medidas razonables para proteger los datos y evitar accesos no autorizados, pérdidas o alteraciones. Sin embargo, ningún servicio en línea puede garantizar una seguridad absoluta.</p>
 
-            <h2>5. Information Sharing</h2>
-            <p>We do not sell, rent, or trade personal information of our users.</p>
-            <p>Information may be processed by technical service providers when necessary to maintain the bot's operation.</p>
+                <h2>6. Solicitudes de acceso o eliminación</h2>
+                <p>Si deseas consultar, corregir o solicitar la eliminación de información asociada a tu cuenta, contacta al equipo de Aikomi mediante nuestro servidor oficial de soporte:</p>
+                <p>Servidor de soporte: <a href="https://discord.gg/DGhTmUF5vg" target="_blank">https://discord.gg/DGhTmUF5vg</a></p>
+                <p>Las solicitudes se revisarán según la información disponible y las obligaciones aplicables. Algunas eliminaciones pueden afectar el progreso, las estadísticas o los datos de economía asociados a tu cuenta.</p>
 
-            <h2>6. Security</h2>
-            <p>We take reasonable measures to protect information processed by Kohane against unauthorized access, alteration, or improper disclosure.</p>
-            <p>However, no computer system can guarantee absolute security.</p>
+                <h2>7. Menores de edad</h2>
+                <p>Aikomi está disponible a través de Discord. Debes cumplir los requisitos de edad y las condiciones de uso de Discord para utilizar la plataforma. No utilices Aikomi para compartir información personal sensible.</p>
 
-            <h2>7. User Rights</h2>
-            <p>Users can request information about data associated with their interaction with Kohane, as well as request its deletion when applicable.</p>
-            <p>To make requests related to privacy or data, you can contact our team through the official support server.</p>
+                <h2>8. Cambios en esta política</h2>
+                <p>Esta política puede actualizarse cuando cambien las funciones o prácticas de Aikomi. La fecha de última actualización aparecerá al inicio de esta página.</p>
 
-            <h2>8. Children's Privacy</h2>
-            <p>Kohane is not designed to knowingly collect personal information from minors. Users must comply with the age requirements established by Discord and applicable legislation.</p>
+                <h2>9. Contacto</h2>
+                <p>Si tienes preguntas sobre esta Política de Privacidad o sobre el uso de tus datos, contacta al equipo de Aikomi:</p>
+                <p>Servidor de soporte: <a href="https://discord.gg/DGhTmUF5vg" target="_blank">https://discord.gg/DGhTmUF5vg</a></p>
+            </div>
 
-            <h2>9. Changes to This Policy</h2>
-            <p>This Privacy Policy may be updated occasionally to reflect changes in Kohane's features, services, or practices.</p>
-            <p>Modifications will be published on this same page, and the update date will be revised when applicable.</p>
+            <div class="content-lang-en lang-en">
+                <h1>Privacy Policy — Aikomi</h1>
+                <p class="update-date">Effective date: Friday, December 4, 2026<br>Last updated: Friday, December 4, 2026</p>
+                <p>This Privacy Policy explains what information Aikomi may collect and use when you interact with the bot or add it to a Discord server.</p>
+                <p>By using Aikomi, you accept the practices described in this policy. If you do not agree, you may stop using the bot or remove it from your server.</p>
 
-            <h2>10. Contact</h2>
-            <p>If you have questions, concerns, or requests regarding this Privacy Policy, you can contact our team through our official support server.</p>
-            <p>Support Server: <a href="https://discord.gg/DGhTmUF5vg" target="_blank">https://discord.gg/DGhTmUF5vg</a></p>
+                <h2>1. Information We May Collect</h2>
+                <p>To provide its features, Aikomi may process and store:</p>
+                <ul>
+                    <li><strong>Discord Identifiers:</strong> user and server identifiers necessary to associate data with the corresponding account or community.</li>
+                    <li><strong>Activity Data:</strong> valid messages counted toward levels, experience, statistics, quests, and achievements.</li>
+                    <li><strong>Economy Data:</strong> virtual currency balances, transactions, purchased items, and inventory.</li>
+                    <li><strong>Social Data:</strong> reputation and achievements earned within each server.</li>
+                    <li><strong>Server Configuration:</strong> settings configured by administrators, such as channels, messages, and custom colors.</li>
+                </ul>
+                <p>Aikomi does not need the content of private messages to offer its regular features. Do not send sensitive personal information through commands or messages directed to the bot.</p>
+
+                <h2>2. How We Use Information</h2>
+                <p>The information is used to:</p>
+                <ul>
+                    <li>Maintain levels, profiles, statistics, and rankings.</li>
+                    <li>Manage virtual currencies, rewards, purchases, and inventories.</li>
+                    <li>Record reputation, quests, achievements, and badges.</li>
+                    <li>Save the preferences and configurations of each server.</li>
+                    <li>Maintain, protect, and improve the operation of Aikomi.</li>
+                </ul>
+
+                <h2>3. Storage and Retention</h2>
+                <p>Data is retained only as long as necessary to provide Aikomi's features or until the user or server administrator requests its deletion.</p>
+                <p>Progress and economy data are associated with a specific user and server to maintain independent systems in each community.</p>
+
+                <h2>4. Data Access and Disclosure</h2>
+                <p>Aikomi does not intentionally publish private user data. Information may be displayed within Discord when necessary for a requested feature, such as viewing a profile or ranking.</p>
+                <p>Data may also be processed by technical hosting services necessary to operate the bot securely.</p>
+
+                <h2>5. Security</h2>
+                <p>Reasonable measures are applied to protect data and prevent unauthorized access, loss, or alteration. However, no online service can guarantee absolute security.</p>
+
+                <h2>6. Access or Deletion Requests</h2>
+                <p>If you wish to view, correct, or request the deletion of information associated with your account, contact the Aikomi team through our official support server:</p>
+                <p>Support Server: <a href="https://discord.gg/DGhTmUF5vg" target="_blank">https://discord.gg/DGhTmUF5vg</a></p>
+                <p>Requests will be reviewed based on available information and applicable obligations. Some deletions may affect the progress, statistics, or economy data associated with your account.</p>
+
+                <h2>7. Minors</h2>
+                <p>Aikomi is available through Discord. You must meet Discord's age requirements and terms of use to use the platform. Do not use Aikomi to share sensitive personal information.</p>
+
+                <h2>8. Changes to This Policy</h2>
+                <p>This policy may be updated when Aikomi's features or practices change. The last update date will appear at the top of this page.</p>
+
+                <h2>9. Contact</h2>
+                <p>If you have questions about this Privacy Policy or the use of your data, contact the Aikomi team:</p>
+                <p>Support Server: <a href="https://discord.gg/DGhTmUF5vg" target="_blank">https://discord.gg/DGhTmUF5vg</a></p>
+            </div>
         </div>
 
         <div class="footer">
-            <p>&copy; Kohane. All rights reserved.</p>
+            <p>&copy; 2026 Kohane & Aikomi. All rights reserved.</p>
         </div>
     </div>
 
     <script>
+        let currentBot = 'kohane';
+
+        function switchBot(bot, btnElement) {
+            currentBot = bot;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.bot-section').forEach(sec => sec.classList.remove('active-bot'));
+
+            document.getElementById('bot-' + bot).classList.add('active-bot');
+            btnElement.classList.add('active');
+            applyLanguage();
+        }
+
         function changeLanguage() {
+            applyLanguage();
+        }
+
+        function applyLanguage() {
             var selectedLang = document.getElementById("languageSelect").value;
-            var contentEs = document.getElementById("content-es");
-            var contentEn = document.getElementById("content-en");
+            var activeSection = document.getElementById('bot-' + currentBot);
+            var contentEs = activeSection.querySelector('.content-lang-es');
+            var contentEn = activeSection.querySelector('.content-lang-en');
 
             if (selectedLang === "en") {
                 contentEs.style.display = "none";
