@@ -12,8 +12,10 @@
             max-width: 800px;
             margin: 0 auto;
             padding: 40px 20px;
+            /* Fondo inicial de Kohane */
             background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('Pixel_chica2.gif') no-repeat center center fixed;
             background-size: cover;
+            transition: background 0.5s ease;
         }
         .container {
             background: rgba(20, 20, 30, 0.85);
@@ -368,6 +370,16 @@
 
             document.getElementById('bot-' + bot).classList.add('active-bot');
             btnElement.classList.add('active');
+
+            // Cambiar el fondo según el bot seleccionado
+            if (bot === 'kohane') {
+                document.body.style.background = "linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('Pixel_chica2.gif') no-repeat center center fixed";
+                document.body.style.backgroundSize = "cover";
+            } else {
+                document.body.style.background = "linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('Chibi_blanca (1).gif') no-repeat center center fixed";
+                document.body.style.backgroundSize = "cover";
+            }
+
             applyLanguage();
         }
 
