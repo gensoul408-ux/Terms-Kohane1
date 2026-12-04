@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Términos de Servicio — Kohane</title>
+    <title>Términos de Servicio — Kohane & Aikomi</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -24,13 +24,37 @@
             box-shadow: 0 8px 32px rgba(0,0,0,0.5);
             position: relative;
         }
-        .lang-switch {
-            position: absolute;
-            top: 20px;
-            right: 20px;
+        .top-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+            padding-bottom: 15px;
+        }
+        .bot-tabs {
+            display: flex;
+            gap: 10px;
+        }
+        .tab-btn {
+            background: rgba(50, 50, 65, 0.9);
+            color: #ddd;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: #ff75a0;
+            color: #fff;
+            border-color: #ff75a0;
         }
         .lang-switch select {
-            padding: 6px 12px;
+            padding: 8px 12px;
             border-radius: 6px;
             border: 1px solid rgba(255, 255, 255, 0.3);
             background: rgba(40, 40, 50, 0.9);
@@ -40,10 +64,8 @@
         }
         h1 {
             color: #ff99cc;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.15);
-            padding-bottom: 10px;
             margin-top: 0;
-            padding-right: 100px;
+            font-size: 1.8em;
         }
         h2 {
             color: #ffb3d1;
@@ -78,161 +100,286 @@
         a:hover {
             text-decoration: underline;
         }
+        .bot-section { display: none; }
+        .bot-section.active-bot { display: block; }
         .lang-en { display: none; }
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- Selector de Idioma -->
-        <div class="lang-switch">
-            <select id="languageSelect" onchange="changeLanguage()">
-                <option value="es">🇪🇸 Español</option>
-                <option value="en">🇬🇧 English</option>
-            </select>
+        <div class="top-controls">
+            <div class="bot-tabs">
+                <button class="tab-btn active" onclick="switchBot('kohane', this)">Kohane</button>
+                <button class="tab-btn" onclick="switchBot('aikomi', this)">Aikomi</button>
+            </div>
+            <div class="lang-switch">
+                <select id="languageSelect" onchange="changeLanguage()">
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="en">🇬🇧 English</option>
+                </select>
+            </div>
         </div>
 
-        <!-- CONTENIDO EN ESPAÑOL -->
-        <div id="content-es">
-            <h1>Términos de Servicio — Kohane</h1>
-            <p class="update-date">Última actualización: 25 de noviembre de 2026</p>
+        <!-- ==================== SECCIÓN KOHANE ==================== -->
+        <div id="bot-kohane" class="bot-section active-bot">
+            <div class="content-lang-es">
+                <h1>Términos de Servicio — Kohane</h1>
+                <p class="update-date">Última actualización: 25 de noviembre de 2026</p>
+                <p>Al utilizar Kohane, aceptas cumplir con los siguientes Términos de Servicio. Si no estás de acuerdo con estos términos, debes dejar de utilizar el bot.</p>
 
-            <p>Al utilizar Kohane, aceptas cumplir con los siguientes Términos de Servicio. Si no estás de acuerdo con estos términos, debes dejar de utilizar el bot.</p>
+                <h2>1. Uso del servicio</h2>
+                <p>Kohane es un bot de Discord diseñado para buscar, explorar, copiar, descargar y añadir emojis y stickers personalizados a servidores de Discord.</p>
+                <p>El bot debe utilizarse únicamente para fines legítimos y de acuerdo con las Normas de la Comunidad, los Términos de Servicio y las políticas de Discord.</p>
 
-            <h2>1. Uso del servicio</h2>
-            <p>Kohane es un bot de Discord diseñado para buscar, explorar, copiar, descargar y añadir emojis y stickers personalizados a servidores de Discord.</p>
-            <p>El bot debe utilizarse únicamente para fines legítimos y de acuerdo con las Normas de la Comunidad, los Términos de Servicio y las políticas de Discord.</p>
+                <h2>2. Uso permitido</h2>
+                <p>Los usuarios pueden utilizar Kohane para:</p>
+                <ul>
+                    <li>Buscar emojis y stickers.</li>
+                    <li>Explorar categorías y colecciones.</li>
+                    <li>Descargar contenido disponible mediante sus funcionalidades.</li>
+                    <li>Añadir emojis y stickers a servidores donde tengan los permisos correspondientes.</li>
+                    <li>Copiar emojis y stickers compatibles.</li>
+                    <li>Utilizar las funciones disponibles de manera responsable.</li>
+                </ul>
 
-            <h2>2. Uso permitido</h2>
-            <p>Los usuarios pueden utilizar Kohane para:</p>
-            <ul>
-                <li>Buscar emojis y stickers.</li>
-                <li>Explorar categorías y colecciones.</li>
-                <li>Descargar contenido disponible mediante sus funcionalidades.</li>
-                <li>Añadir emojis y stickers a servidores donde tengan los permisos correspondientes.</li>
-                <li>Copiar emojis y stickers compatibles.</li>
-                <li>Utilizar las funciones disponibles de manera responsable.</li>
-            </ul>
+                <h2>3. Uso prohibido</h2>
+                <p>Está prohibido utilizar Kohane para:</p>
+                <ul>
+                    <li>Abusar, explotar o intentar vulnerar el funcionamiento del bot.</li>
+                    <li>Realizar spam, automatización abusiva o solicitudes excesivas que afecten al servicio.</li>
+                    <li>Intentar acceder sin autorización a sistemas, datos o funciones restringidas.</li>
+                    <li>Utilizar el bot para distribuir contenido ilegal.</li>
+                    <li>Evadir restricciones o sanciones aplicadas al uso del bot.</li>
+                    <li>Aprovechar errores o vulnerabilidades para perjudicar al bot, sus servicios o sus usuarios.</li>
+                    <li>Utilizar Kohane de una manera que infrinja las políticas de Discord.</li>
+                </ul>
 
-            <h2>3. Uso prohibido</h2>
-            <p>Está prohibido utilizar Kohane para:</p>
-            <ul>
-                <li>Abusar, explotar o intentar vulnerar el funcionamiento del bot.</li>
-                <li>Realizar spam, automatización abusiva o solicitudes excesivas que afecten al servicio.</li>
-                <li>Intentar acceder sin autorización a sistemas, datos o funciones restringidas.</li>
-                <li>Utilizar el bot para distribuir contenido ilegal.</li>
-                <li>Evadir restricciones o sanciones aplicadas al uso del bot.</li>
-                <li>Aprovechar errores o vulnerabilidades para perjudicar al bot, sus servicios o sus usuarios.</li>
-                <li>Utilizar Kohane de una manera que infrinja las políticas de Discord.</li>
-            </ul>
+                <h2>4. Restricciones y sanciones</h2>
+                <p>Nos reservamos el derecho de restringir, suspender o bloquear el acceso a Kohane a usuarios o servidores que incumplan estos términos o hagan un uso abusivo del servicio.</p>
+                <p>Las sanciones pueden incluir restricciones temporales o permanentes, incluyendo blacklist global, dependiendo de la gravedad de la infracción.</p>
+                <p>Cuando sea posible, las sanciones podrán ser revisadas mediante una solicitud de apelación en nuestro servidor oficial de soporte.</p>
 
-            <h2>4. Restricciones y sanciones</h2>
-            <p>Nos reservamos el derecho de restringir, suspender o bloquear el acceso a Kohane a usuarios o servidores que incumplan estos términos o hagan un uso abusivo del servicio.</p>
-            <p>Las sanciones pueden incluir restricciones temporales o permanentes, incluyendo blacklist global, dependiendo de la gravedad de la infracción.</p>
-            <p>Cuando sea posible, las sanciones podrán ser revisadas mediante una solicitud de apelación en nuestro servidor oficial de soporte.</p>
+                <h2>5. Disponibilidad del servicio</h2>
+                <p>Kohane se encuentra en constante desarrollo. Algunas funciones pueden presentar errores, interrupciones, limitaciones o dejar de estar disponibles temporalmente.</p>
+                <p>No garantizamos que el servicio funcione de manera ininterrumpida, libre de errores o que todas sus funciones estén disponibles permanentemente.</p>
+                <p>Nos reservamos el derecho de modificar, suspender o retirar funciones del bot cuando sea necesario.</p>
 
-            <h2>5. Disponibilidad del servicio</h2>
-            <p>Kohane se encuentra en constante desarrollo. Algunas funciones pueden presentar errores, interrupciones, limitaciones o dejar de estar disponibles temporalmente.</p>
-            <p>No garantizamos que el servicio funcione de manera ininterrumpida, libre de errores o que todas sus funciones estén disponibles permanentemente.</p>
-            <p>Nos reservamos el derecho de modificar, suspender o retirar funciones del bot cuando sea necesario.</p>
+                <h2>6. Contenido de terceros</h2>
+                <p>Kohane puede proporcionar acceso a emojis, stickers y otros recursos provenientes de servicios o fuentes externas.</p>
+                <p>No reclamamos la propiedad de contenido perteneciente a terceros. Los usuarios son responsables de respetar los derechos de autor, las licencias y las condiciones aplicables al contenido que utilizan.</p>
+                <p>Kohane no garantiza la disponibilidad, calidad, legalidad ni permanencia de los recursos proporcionados por fuentes externas.</p>
 
-            <h2>6. Contenido de terceros</h2>
-            <p>Kohane puede proporcionar acceso a emojis, stickers y otros recursos provenientes de servicios o fuentes externas.</p>
-            <p>No reclamamos la propiedad de contenido perteneciente a terceros. Los usuarios son responsables de respetar los derechos de autor, las licencias y las condiciones aplicables al contenido que utilizan.</p>
-            <p>Kohane no garantiza la disponibilidad, calidad, legalidad ni permanencia de los recursos proporcionados por fuentes externas.</p>
+                <h2>7. Responsabilidad del usuario</h2>
+                <p>Los usuarios son responsables del uso que hagan de Kohane, del contenido que añadan a sus servidores y de asegurarse de contar con los permisos necesarios para utilizar las funciones del bot.</p>
+                <p>El uso de Kohane no debe infringir las normas de Discord ni las leyes aplicables.</p>
 
-            <h2>7. Responsabilidad del usuario</h2>
-            <p>Los usuarios son responsables del uso que hagan de Kohane, del contenido que añadan a sus servidores y de asegurarse de contar con los permisos necesarios para utilizar las funciones del bot.</p>
-            <p>El uso de Kohane no debe infringir las normas de Discord ni las leyes aplicables.</p>
+                <h2>8. Limitación de responsabilidad</h2>
+                <p>Kohane se proporciona tal como está disponible, sin garantías de funcionamiento perfecto o disponibilidad permanente.</p>
+                <p>No nos hacemos responsables de daños, pérdidas, interrupciones o inconvenientes derivados del uso o la imposibilidad de utilizar el bot, dentro de los límites permitidos por la legislación aplicable.</p>
 
-            <h2>8. Limitación de responsabilidad</h2>
-            <p>Kohane se proporciona tal como está disponible, sin garantías de funcionamiento perfecto o disponibilidad permanente.</p>
-            <p>No nos hacemos responsables de daños, pérdidas, interrupciones o inconvenientes derivados del uso o la imposibilidad de utilizar el bot, dentro de los límites permitidos por la legislación aplicable.</p>
+                <h2>9. Modificaciones de los términos</h2>
+                <p>Estos Términos de Servicio pueden modificarse en cualquier momento para reflejar cambios en Kohane, sus funcionalidades o sus condiciones de uso.</p>
+                <p>Las modificaciones serán publicadas en esta página. El uso continuado del bot después de la publicación de los cambios implica la aceptación de los términos actualizados, en la medida permitida por la legislación aplicable.</p>
 
-            <h2>9. Modificaciones de los términos</h2>
-            <p>Estos Términos de Servicio pueden modificarse en cualquier momento para reflejar cambios en Kohane, sus funcionalidades o sus condiciones de uso.</p>
-            <p>Las modificaciones serán publicadas en esta página. El uso continuado del bot después de la publicación de los cambios implica la aceptación de los términos actualizados, en la medida permitida por la legislación aplicable.</p>
+                <h2>10. Contacto y soporte</h2>
+                <p>Si tienes preguntas, necesitas asistencia o deseas apelar una sanción, puedes comunicarte con nuestro equipo a través del servidor oficial de soporte.</p>
+                <p>Servidor de soporte: <a href="https://discord.gg/DGhTmUF5vg" target="_blank">https://discord.gg/DGhTmUF5vg</a></p>
+            </div>
+                        <div class="content-lang-en lang-en">
+                <h1>Terms of Service — Kohane</h1>
+                <p class="update-date">Last updated: November 25, 2026</p>
+                <p>By using Kohane, you agree to comply with the following Terms of Service. If you do not agree with these terms, you must stop using the bot.</p>
 
-            <h2>10. Contacto y soporte</h2>
-            <p>Si tienes preguntas, necesitas asistencia o deseas apelar una sanción, puedes comunicarte con nuestro equipo a través del servidor oficial de soporte.</p>
-            <p>Servidor de soporte: <a href="https://discord.gg/DGhTmUF5vg" target="_blank">https://discord.gg/DGhTmUF5vg</a></p>
+                <h2>1. Use of Service</h2>
+                <p>Kohane is a Discord bot designed to search, browse, copy, download, and add custom emojis and stickers to Discord servers.</p>
+                <p>The bot must be used solely for legitimate purposes and in accordance with Discord's Community Guidelines, Terms of Service, and policies.</p>
+
+                <h2>2. Permitted Use</h2>
+                <p>Users may use Kohane to:</p>
+                <ul>
+                    <li>Search for emojis and stickers.</li>
+                    <li>Browse categories and collections.</li>
+                    <li>Download content available through its features.</li>
+                    <li>Add emojis and stickers to servers where they have the appropriate permissions.</li>
+                    <li>Copy compatible emojis and stickers.</li>
+                    <li>Use available features responsibly.</li>
+                </ul>
+
+                <h2>3. Prohibited Use</h2>
+                <p>It is prohibited to use Kohane to:</p>
+                <ul>
+                    <li>Abuse, exploit, or attempt to compromise the operation of the bot.</li>
+                    <li>Perform spam, abusive automation, or excessive requests that affect the service.</li>
+                    <li>Attempt unauthorized access to restricted systems, data, or features.</li>
+                    <li>Use the bot to distribute illegal content.</li>
+                    <li>Evade restrictions or sanctions applied to the use of the bot.</li>
+                    <li>Take advantage of bugs or vulnerabilities to harm the bot, its services, or its users.</li>
+                    <li>Use Kohane in a manner that violates Discord's policies.</li>
+                </ul>
+
+                <h2>4. Restrictions and Sanctions</h2>
+                <p>We reserve the right to restrict, suspend, or block access to Kohane for users or servers that violate these terms or make abusive use of the service.</p>
+                <p>Sanctions may include temporary or permanent restrictions, including a global blacklist, depending on the severity of the violation.</p>
+                <p>When possible, sanctions may be reviewed through an appeal request on our official support server.</p>
+
+                <h2>5. Service Availability</h2>
+                <p>Kohane is under constant development. Some features may experience errors, interruptions, limitations, or become temporarily unavailable.</p>
+                <p>We do not guarantee that the service will operate uninterrupted, error-free, or that all its features will be permanently available.</p>
+                <p>We reserve the right to modify, suspend, or remove features of the bot when necessary.</p>
+
+                <h2>6. Third-Party Content</h2>
+                <p>Kohane may provide access to emojis, stickers, and other resources from external services or sources.</p>
+                <p>We do not claim ownership of content belonging to third parties. Users are responsible for respecting copyrights, licenses, and applicable conditions for the content they use.</p>
+                <p>Kohane does not guarantee the availability, quality, legality, or permanence of resources provided by external sources.</p>
+
+                <h2>7. User Responsibility</h2>
+                <p>Users are responsible for their use of Kohane, the content they add to their servers, and ensuring they have the necessary permissions to use the bot's features.</p>
+                <p>The use of Kohane must not violate Discord's rules or applicable laws.</p>
+
+                <h2>8. Limitation of Liability</h2>
+                <p>Kohane is provided as available, without guarantees of flawless operation or permanent availability.</p>
+                <p>We are not responsible for damages, losses, interruptions, or inconveniences arising from the use or inability to use the bot, within the limits permitted by applicable law.</p>
+
+                <h2>9. Modifications to Terms</h2>
+                <p>These Terms of Service may be modified at any time to reflect changes in Kohane, its features, or its terms of use.</p>
+                <p>Modifications will be published on this page. Continued use of the bot after changes are posted implies acceptance of the updated terms, to the extent permitted by applicable law.</p>
+
+                <h2>10. Contact and Support</h2>
+                <p>If you have questions, need assistance, or wish to appeal a sanction, you can contact our team through the official support server.</p>
+                <p>Support Server: <a href="https://discord.gg/DGhTmUF5vg" target="_blank">https://discord.gg/DGhTmUF5vg</a></p>
+            </div>
         </div>
 
-        <!-- CONTENIDO EN INGLÉS -->
-        <div id="content-en" class="lang-en">
-            <h1>Terms of Service — Kohane</h1>
-            <p class="update-date">Last updated: November 25, 2026</p>
+        <!-- ==================== SECCIÓN AIKOMI ==================== -->
+        <div id="bot-aikomi" class="bot-section">
+            <div class="content-lang-es">
+                <h1>Términos de Servicio — Aikomi</h1>
+                <p class="update-date">Fecha de entrada en vigor: viernes, 4 de diciembre de 2026<br>Última actualización: viernes, 4 de diciembre de 2026</p>
+                <p>Al utilizar Aikomi, aceptas estas Condiciones de Servicio. Si no estás de acuerdo con ellas, no utilices el bot.</p>
 
-            <p>By using Kohane, you agree to comply with the following Terms of Service. If you do not agree with these terms, you must stop using the bot.</p>
+                <h2>1. ¿Qué es Aikomi?</h2>
+                <p>Aikomi es un bot de Discord enfocado en comunidades, con funciones como niveles, perfiles, economía virtual, reputación, logros, insignias y rankings.</p>
+                <p>Las funciones pueden cambiar, mejorar o retirarse con el tiempo.</p>
 
-            <h2>1. Use of Service</h2>
-            <p>Kohane is a Discord bot designed to search, browse, copy, download, and add custom emojis and stickers to Discord servers.</p>
-            <p>The bot must be used solely for legitimate purposes and in accordance with Discord's Community Guidelines, Terms of Service, and policies.</p>
+                <h2>2. Uso del servicio</h2>
+                <p>Debes utilizar Aikomi de forma responsable y respetar las Condiciones de Servicio y las Normas de la Comunidad de Discord.</p>
+                <p>Al utilizar el bot, aceptas no:</p>
+                <ul>
+                    <li>Utilizar comandos, errores o funciones de Aikomi para abusar del servicio.</li>
+                    <li>Intentar alterar, duplicar o manipular datos, monedas, recompensas o progreso.</li>
+                    <li>Utilizar automatizaciones, spam u otros métodos para obtener ventajas injustas.</li>
+                    <li>Interferir con el funcionamiento del bot o intentar acceder a sus sistemas sin autorización.</li>
+                    <li>Utilizar Aikomi para actividades ilegales o que infrinjan los derechos de otras personas.</li>
+                </ul>
 
-            <h2>2. Permitted Use</h2>
-            <p>Users may use Kohane to:</p>
-            <ul>
-                <li>Search for emojis and stickers.</li>
-                <li>Browse categories and collections.</li>
-                <li>Download content available through its features.</li>
-                <li>Add emojis and stickers to servers where they have the appropriate permissions.</li>
-                <li>Copy compatible emojis and stickers.</li>
-                <li>Use available features responsibly.</li>
-            </ul>
+                <h2>3. Economía virtual</h2>
+                <p>Aikomi puede incluir monedas, artículos, inventarios, recompensas y otros elementos virtuales.</p>
+                <ul>
+                    <li>Las monedas y los artículos son virtuales y no representan dinero real.</li>
+                    <li>No tienen valor monetario fuera de Aikomi y no pueden canjearse por dinero real.</li>
+                    <li>El equipo de Aikomi puede ajustar, reiniciar o retirar funciones de la economía para mantener el funcionamiento del servicio.</li>
+                    <li>No está permitido explotar errores para obtener monedas, artículos o recompensas.</li>
+                </ul>
 
-            <h2>3. Prohibited Use</h2>
-            <p>It is prohibited to use Kohane to:</p>
-            <ul>
-                <li>Abuse, exploit, or attempt to compromise the operation of the bot.</li>
-                <li>Perform spam, abusive automation, or excessive requests that affect the service.</li>
-                <li>Attempt unauthorized access to restricted systems, data, or features.</li>
-                <li>Use the bot to distribute illegal content.</li>
-                <li>Evade restrictions or sanctions applied to the use of the bot.</li>
-                <li>Take advantage of bugs or vulnerabilities to harm the bot, its services, or its users.</li>
-                <li>Use Kohane in a manner that violates Discord's policies.</li>
-            </ul>
+                <h2>4. Datos y progreso</h2>
+                <p>Aikomi puede guardar información necesaria para ofrecer sus funciones, como identificadores de Discord, configuración del servidor, niveles, experiencia, estadísticas, reputación, monedas, inventario y progreso de logros.</p>
+                <p>El uso y tratamiento de estos datos se explica en nuestra Política de Privacidad: <a href="https://gensoul408-ux.github.io/Terms-Kohane1/privacy.html" target="_blank">Ver Política de Privacidad</a>.</p>
+                <p>No incluyas información personal sensible en comandos, perfiles o mensajes dirigidos al bot.</p>
 
-            <h2>4. Restrictions and Sanctions</h2>
-            <p>We reserve the right to restrict, suspend, or block access to Kohane for users or servers that violate these terms or make abusive use of the service.</p>
-            <p>Sanctions may include temporary or permanent restrictions, including a global blacklist, depending on the severity of the violation.</p>
-            <p>When possible, sanctions may be reviewed through an appeal request on our official support server.</p>
+                <h2>5. Disponibilidad del servicio</h2>
+                <p>Aikomi se ofrece tal como está y según su disponibilidad. No garantizamos que el bot esté disponible en todo momento ni que todas sus funciones estén libres de errores.</p>
+                <p>Podemos realizar mantenimiento, modificar funciones o interrumpir temporalmente el servicio cuando sea necesario.</p>
 
-            <h2>5. Service Availability</h2>
-            <p>Kohane is under constant development. Some features may experience errors, interruptions, limitations, or become temporarily unavailable.</p>
-            <p>We do not guarantee that the service will operate uninterrupted, error-free, or that all its features will be permanently available.</p>
-            <p>We reserve the right to modify, suspend, or remove features of the bot when necessary.</p>
+                <h2>6. Suspensión o limitación del acceso</h2>
+                <p>Podemos limitar o suspender el acceso a Aikomi si detectamos abuso, explotación de errores, interferencia con el servicio o incumplimiento de estas condiciones.</p>
 
-            <h2>6. Third-Party Content</h2>
-            <p>Kohane may provide access to emojis, stickers, and other resources from external services or sources.</p>
-            <p>We do not claim ownership of content belonging to third parties. Users are responsible for respecting copyrights, licenses, and applicable conditions for the content they use.</p>
-            <p>Kohane does not guarantee the availability, quality, legality, or permanence of resources provided by external sources.</p>
+                <h2>7. Cambios en estas condiciones</h2>
+                <p>Estas condiciones pueden actualizarse para reflejar cambios en Aikomi o en su funcionamiento. La fecha de última actualización aparecerá al inicio de esta página.</p>
+                <p>El uso continuado de Aikomi después de una actualización implica la aceptación de las condiciones revisadas.</p>
 
-            <h2>7. User Responsibility</h2>
-            <p>Users are responsible for their use of Kohane, the content they add to their servers, and ensuring they have the necessary permissions to use the bot's features.</p>
-            <p>The use of Kohane must not violate Discord's rules or applicable laws.</p>
+                <h2>8. Contacto</h2>
+                <p>Si tienes preguntas sobre estas condiciones, puedes contactarnos a través de nuestro servidor de soporte:</p>
+                <p>Servidor de soporte: <a href="https://discord.gg/DGhTmUF5vg" target="_blank">https://discord.gg/DGhTmUF5vg</a></p>
+            </div>
 
-            <h2>8. Limitation of Liability</h2>
-            <p>Kohane is provided as available, without guarantees of flawless operation or permanent availability.</p>
-            <p>We are not responsible for damages, losses, interruptions, or inconveniences arising from the use or inability to use the bot, within the limits permitted by applicable law.</p>
+            <div class="content-lang-en lang-en">
+                <h1>Terms of Service — Aikomi</h1>
+                <p class="update-date">Effective date: Friday, December 4, 2026<br>Last updated: Friday, December 4, 2026</p>
+                <p>By using Aikomi, you accept these Terms of Service. If you do not agree with them, do not use the bot.</p>
 
-            <h2>9. Modifications to Terms</h2>
-            <p>These Terms of Service may be modified at any time to reflect changes in Kohane, its features, or its terms of use.</p>
-            <p>Modifications will be published on this page. Continued use of the bot after changes are posted implies acceptance of the updated terms, to the extent permitted by applicable law.</p>
+                <h2>1. What is Aikomi?</h2>
+                <p>Aikomi is a community-focused Discord bot featuring levels, profiles, virtual economy, reputation, achievements, badges, and rankings.</p>
+                <p>Features may change, improve, or be retired over time.</p>
 
-            <h2>10. Contact and Support</h2>
-            <p>If you have questions, need assistance, or wish to appeal a sanction, you can contact our team through the official support server.</p>
-            <p>Support Server: <a href="https://discord.gg/DGhTmUF5vg" target="_blank">https://discord.gg/DGhTmUF5vg</a></p>
+                <h2>2. Use of Service</h2>
+                <p>You must use Aikomi responsibly and respect Discord's Terms of Service and Community Guidelines.</p>
+                <p>By using the bot, you agree not to:</p>
+                <ul>
+                    <li>Use Aikomi commands, bugs, or features to abuse the service.</li>
+                    <li>Attempt to alter, duplicate, or manipulate data, currencies, rewards, or progress.</li>
+                    <li>Use automation, spam, or other methods to gain unfair advantages.</li>
+                    <li>Interfere with the bot's operation or attempt unauthorized access to its systems.</li>
+                    <li>Use Aikomi for illegal activities or activities that infringe upon the rights of others.</li>
+                </ul>
+
+                <h2>3. Virtual Economy</h2>
+                <p>Aikomi may include currencies, items, inventories, rewards, and other virtual elements.</p>
+                <ul>
+                    <li>Currencies and items are virtual and do not represent real money.</li>
+                    <li>They have no monetary value outside of Aikomi and cannot be exchanged for real money.</li>
+                    <li>The Aikomi team may adjust, reset, or retire economy features to maintain service performance.</li>
+                    <li>Exploiting bugs to obtain currencies, items, or rewards is strictly prohibited.</li>
+                </ul>
+
+                <h2>4. Data and Progress</h2>
+                <p>Aikomi may store information necessary to provide its features, such as Discord identifiers, server configurations, levels, experience, stats, reputation, currencies, inventory, and achievement progress.</p>
+                <p>The use and processing of this data is explained in our Privacy Policy: <a href="https://gensoul408-ux.github.io/Terms-Kohane1/privacy.html" target="_blank">View Privacy Policy</a>.</p>
+                <p>Do not include sensitive personal information in commands, profiles, or messages sent to the bot.</p>
+
+                <h2>5. Service Availability</h2>
+                <p>Aikomi is provided "as is" and as available. We do not guarantee that the bot will be available at all times or that all its features will be error-free.</p>
+                <p>We may perform maintenance, modify features, or temporarily interrupt service when necessary.</p>
+
+                <h2>6. Suspension or Limitation of Access</h2>
+                <p>We may limit or suspend access to Aikomi if we detect abuse, bug exploitation, service interference, or violation of these terms.</p>
+
+                <h2>7. Changes to These Terms</h2>
+                <p>These terms may be updated to reflect changes in Aikomi or its operation. The last update date will appear at the top of this page.</p>
+                <p>Continued use of Aikomi after an update implies acceptance of the revised terms.</p>
+
+                <h2>8. Contact</h2>
+                <p>If you have questions about these terms, you can contact us through our support server:</p>
+                <p>Support Server: <a href="https://discord.gg/DGhTmUF5vg" target="_blank">https://discord.gg/DGhTmUF5vg</a></p>
+            </div>
         </div>
 
         <div class="footer">
-            <p>&copy; Kohane. All rights reserved.</p>
+            <p>&copy; 2026 Kohane & Aikomi. All rights reserved.</p>
         </div>
     </div>
 
     <script>
+        let currentBot = 'kohane';
+
+        function switchBot(bot, btnElement) {
+            currentBot = bot;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.bot-section').forEach(sec => sec.classList.remove('active-bot'));
+
+            document.getElementById('bot-' + bot).classList.add('active-bot');
+            btnElement.classList.add('active');
+            applyLanguage();
+        }
+
         function changeLanguage() {
+            applyLanguage();
+        }
+
+        function applyLanguage() {
             var selectedLang = document.getElementById("languageSelect").value;
-            var contentEs = document.getElementById("content-es");
-            var contentEn = document.getElementById("content-en");
+            var activeSection = document.getElementById('bot-' + currentBot);
+            var contentEs = activeSection.querySelector('.content-lang-es');
+            var contentEn = activeSection.querySelector('.content-lang-en');
 
             if (selectedLang === "en") {
                 contentEs.style.display = "none";
